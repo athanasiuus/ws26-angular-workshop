@@ -1,6 +1,11 @@
 <h1>Trip Detail</h1>
-<p>Trip ID: {{ tripId }}</p>
-
-@if(gps()) {
+@if (trip(); as t) {
+  <h2>{{ t.name }}</h2>
+  <p>{{ t.description }}</p>
+  <p>{{ t.date | date }}</p>
+} @else {
+  <p>Trip not found.</p>
+}
+@if(gps()) {m
     <p>GPS: {{ gps()?.longitude}}, {{ gps()?.latitude }}</p>
 }

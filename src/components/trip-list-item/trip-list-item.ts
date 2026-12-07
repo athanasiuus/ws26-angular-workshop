@@ -1,7 +1,7 @@
-import { Component, computed, input, output, signal, Signal } from '@angular/core';
+import { Component, computed, inject, input, output, signal, Signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
-import { Trip } from '../../services/trip-service';
+import { Trip, TripService } from '../../services/trip-service';
 
 @Component({
     selector: 'app-trip-list-item',
@@ -11,6 +11,11 @@ import { Trip } from '../../services/trip-service';
 })
 export class TripListItem {
     trip = input.required<Trip>();
+    private tripService = inject(TripService);
+    
+    deleteTrip(): void {
+     this.tripService.removeTrip(this.trip().id);
+    }
     onShowDate = output();
     isTripInPast: Signal<boolean> = computed(() => this.trip().date < new Date().toISOString())
 
